@@ -5,7 +5,7 @@ const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const mockKnowledgeService = {
   // Get all knowledge capsules
-  getKnowledgeCapsules: async (filters = {}) => {
+  getCapsules: async (filters = {}) => {
     await delay(300);
     
     let capsules = [...mockData.knowledge_capsules];
