@@ -111,11 +111,6 @@ a {
   color: inherit;
 }
 
-/* Button Focus */
-button:focus {
-  outline: none;
-}
-
 /* Selection */
 ::selection {
   background-color: #3b82f6;

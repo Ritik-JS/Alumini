@@ -61,7 +61,7 @@ const KnowledgeCapsules = () => {
     try {
       setLoading(true);
       const [capsulesRes, categoriesRes] = await Promise.all([
-        knowledgeService.getKnowledgeCapsules(filters),
+        knowledgeService.getCapsules(filters),
         knowledgeService.getCategories()
       ]);
 
@@ -94,10 +94,10 @@ const KnowledgeCapsules = () => {
     }
   };
 
-  const handleSearch = async () => {
+  const handleSearch = async (searchFilters = filters) => {
     try {
       setLoading(true);
-      const res = await knowledgeService.getKnowledgeCapsules(filters);
+      const res = await knowledgeService.getCapsules(searchFilters);
       if (res.success) {
         setCapsules(res.data);
         if (res.data.length === 0) {
@@ -298,8 +298,9 @@ const KnowledgeCapsules = () => {
                 <Select
                   value={filters.category}
                   onValueChange={(value) => {
-                    setFilters({...filters, category: value});
-                    handleSearch();
+                    const nextFilters = {...filters, category: value};
+                    setFilters(nextFilters);
+                    handleSearch(nextFilters);
                   }}
                 >
                   <SelectTrigger data-testid="category-filter">
@@ -316,8 +317,9 @@ const KnowledgeCapsules = () => {
                 <Select
                   value={filters.sort}
                   onValueChange={(value) => {
-                    setFilters({...filters, sort: value});
-                    handleSearch();
+                    const nextFilters = {...filters, sort: value};
+                    setFilters(nextFilters);
+                    handleSearch(nextFilters);
                   }}
                 >
                   <SelectTrigger data-testid="sort-filter">
